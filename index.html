@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Khalil Media Downloader is a C++17-based media downloader powered by yt-dlp. Download supported video and audio formats.">
     <meta name="author" content="Khalil Etana">
+    <meta name="description" content="Khalil Media Downloader is an open-source C++17 media downloader powered by yt-dlp and FFmpeg.">
+
+    <meta name="theme-color" content="#050816">
 
     <title>Khalil Media Downloader | Official Project</title>
+
+    <link rel="icon" href="public/image/khalil.jpeg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,15 +20,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+
         :root {
-            --bg: #040a18;
-            --surface: #0a1430;
-            --card: #0d1a38;
-            --blue: #3b82f6;
-            --gold: #facc15;
-            --white: #ffffff;
-            --muted: #94a3b8;
-            --border: rgba(59,130,246,.2);
+            --bg: #050816;
+            --surface: #0B1225;
+            --card: #101B33;
+
+            --blue: #3B82F6;
+            --cyan: #22D3EE;
+            --gold: #D6B56D;
+
+            --white: #F8FAFC;
+            --muted: #94A3B8;
+
+            --border: #243450;
         }
 
         * {
@@ -41,8 +51,8 @@
         }
 
         a {
-            text-decoration: none;
             color: inherit;
+            text-decoration: none;
         }
 
         .container {
@@ -50,19 +60,22 @@
             margin: auto;
         }
 
-        /* NAVBAR */
+        /* NAVIGATION */
 
         header {
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: rgba(4,10,24,.92);
-            backdrop-filter: blur(16px);
+            z-index: 1000;
+
+            background: rgba(5, 8, 22, 0.94);
+            backdrop-filter: blur(18px);
+
             border-bottom: 1px solid var(--border);
         }
 
         nav {
-            height: 75px;
+            height: 76px;
+
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -70,28 +83,30 @@
 
         .logo {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 21px;
-            font-weight: 700;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
         }
 
         .logo span {
-            color: var(--blue);
+            color: var(--cyan);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 30px;
         }
 
         .nav-links a {
             color: var(--muted);
-            font-size: 14px;
-            transition: .3s;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.3s;
         }
 
         .nav-links a:hover {
-            color: var(--blue);
+            color: var(--cyan);
         }
 
         .menu-btn {
@@ -99,80 +114,123 @@
             background: none;
             border: none;
             color: white;
-            font-size: 28px;
+            font-size: 25px;
             cursor: pointer;
         }
 
         /* BUTTONS */
 
         .btn {
-            display: inline-block;
-            padding: 12px 23px;
-            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 13px 25px;
+
+            border-radius: 8px;
+            font-size: 13px;
             font-weight: 600;
-            font-size: 14px;
-            transition: .3s;
+
+            transition: 0.3s;
+            cursor: pointer;
         }
 
         .btn-primary {
-            background: var(--blue);
+            background: linear-gradient(
+                110deg,
+                var(--blue),
+                #2563EB
+            );
+
             color: white;
+            border: 1px solid transparent;
         }
 
         .btn-primary:hover {
-            background: #2563eb;
             transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.25);
         }
 
         .btn-outline {
+            background: transparent;
             border: 1px solid var(--border);
-            color: white;
+            color: var(--white);
         }
 
         .btn-outline:hover {
-            border-color: var(--blue);
-            color: var(--blue);
+            border-color: var(--cyan);
+            color: var(--cyan);
+            transform: translateY(-3px);
         }
 
         /* HERO */
 
         .hero {
-            min-height: 620px;
+            min-height: 650px;
+
             display: flex;
             align-items: center;
             text-align: center;
+
             background:
-                radial-gradient(ellipse at 50% 35%,
-                rgba(37,99,235,.18), transparent 65%);
+                radial-gradient(
+                    ellipse at 50% 35%,
+                    rgba(37, 99, 235, 0.18),
+                    transparent 65%
+                );
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
         }
 
         .badge {
             display: inline-block;
-            padding: 7px 16px;
+
+            padding: 8px 18px;
+
+            border: 1px solid rgba(34, 211, 238, 0.25);
             border-radius: 30px;
-            border: 1px solid var(--border);
-            color: var(--gold);
-            background: rgba(250,204,21,.05);
-            font-size: 12px;
-            margin-bottom: 25px;
+
+            background: rgba(34, 211, 238, 0.05);
+
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+
+            margin-bottom: 28px;
         }
 
         .hero h1 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(38px, 7vw, 68px);
-            line-height: 1.15;
-            margin-bottom: 22px;
+
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.12;
+
+            letter-spacing: -2px;
+            margin-bottom: 25px;
         }
 
         .hero h1 span {
-            color: var(--blue);
+            background: linear-gradient(
+                90deg,
+                var(--blue),
+                var(--cyan)
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         .hero p {
+            max-width: 690px;
+            margin: 0 auto 32px;
+
             color: var(--muted);
-            max-width: 680px;
-            margin: auto auto 30px;
-            font-size: 16px;
+            font-size: 15px;
         }
 
         .hero-buttons {
@@ -183,56 +241,67 @@
         }
 
         .hero-note {
-            margin-top: 28px;
+            margin-top: 30px;
             color: var(--muted);
             font-size: 12px;
+            letter-spacing: 0.5px;
         }
 
         /* SECTIONS */
 
         section {
-            padding: 85px 0;
+            padding: 90px 0;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 50px;
         }
 
         .section-title h2 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 35px;
+            font-size: 36px;
             margin-bottom: 12px;
         }
 
         .section-title h2 span {
-            color: var(--gold);
+            color: var(--cyan);
         }
 
         .section-title p {
             color: var(--muted);
+            font-size: 14px;
         }
 
-        /* STATS */
+        /* STATISTICS */
 
         .stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            gap: 22px;
         }
 
         .stat-card {
+            padding: 32px 25px;
+
+            text-align: center;
+
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 27px;
-            text-align: center;
+            border-radius: 12px;
+
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--blue);
+            transform: translateY(-5px);
         }
 
         .stat-card h3 {
-            color: var(--blue);
+            color: var(--cyan);
             font-size: 27px;
-            margin-bottom: 5px;
+            margin-bottom: 7px;
         }
 
         .stat-card p {
@@ -242,42 +311,53 @@
 
         /* FEATURES */
 
-        .features {
-            background: rgba(10,20,48,.45);
+        .features,
+        .install {
+            background: rgba(11, 18, 37, 0.65);
         }
 
         .feature-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            gap: 22px;
         }
 
         .feature-card {
-            padding: 27px;
+            padding: 30px;
+
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            transition: .3s;
+            border-radius: 12px;
+
+            transition: 0.3s;
         }
 
         .feature-card:hover {
             transform: translateY(-6px);
             border-color: var(--blue);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
         }
 
-        .feature-icon {
-            font-size: 32px;
-            margin-bottom: 15px;
+        .feature-number {
+            display: inline-block;
+
+            color: var(--cyan);
+            font-family: 'Space Grotesk', sans-serif;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-bottom: 20px;
         }
 
         .feature-card h3 {
-            margin-bottom: 10px;
             font-size: 17px;
+            margin-bottom: 12px;
         }
 
         .feature-card p {
             color: var(--muted);
-            font-size: 14px;
+            font-size: 13px;
         }
 
         /* TECHNOLOGIES */
@@ -290,121 +370,170 @@
         }
 
         .tech-item {
-            padding: 13px 25px;
+            padding: 14px 25px;
+
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            font-size: 14px;
+            border-radius: 8px;
+
+            color: var(--white);
+            font-size: 13px;
             font-weight: 600;
+
+            transition: 0.3s;
         }
 
-        .tech-item span {
-            color: var(--blue);
+        .tech-item:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
         }
 
         /* INSTALLATION */
 
-        .install {
-            background: rgba(10,20,48,.45);
-        }
-
         .install-box {
-            max-width: 800px;
+            max-width: 850px;
             margin: auto;
-            background: #080f20;
+
+            background: #070D1B;
             border: 1px solid var(--border);
-            border-radius: 15px;
+            border-radius: 12px;
+
             overflow: hidden;
         }
 
         .terminal-header {
-            padding: 14px 20px;
+            padding: 17px 22px;
+
             background: var(--surface);
             border-bottom: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 13px;
+
+            color: var(--cyan);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
         }
 
         pre {
-            padding: 25px;
+            padding: 28px;
             overflow-x: auto;
-            color: #7dd3fc;
-            font-size: 13px;
+
+            color: #A5D8FF;
+            font-size: 12px;
             line-height: 2;
+
             white-space: pre;
         }
 
-        /* ABOUT */
+        /* DEVELOPER */
 
         .about-card {
-            max-width: 750px;
+            max-width: 760px;
             margin: auto;
-            padding: 40px;
+            padding: 45px;
+
             text-align: center;
+
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 16px;
         }
 
         .avatar {
-            width: 90px;
-            height: 90px;
+            width: 125px;
+            height: 125px;
+
+            display: block;
+
+            margin: 0 auto 23px;
+
+            object-fit: cover;
+            object-position: center;
+
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--blue), #1e3a8a);
-            display: grid;
-            place-items: center;
-            font-size: 30px;
-            font-weight: 800;
-            margin: 0 auto 20px;
+            border: 3px solid var(--blue);
+
+            box-shadow:
+                0 0 0 7px rgba(59, 130, 246, 0.08),
+                0 0 30px rgba(59, 130, 246, 0.2);
+
+            transition: 0.3s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+            border-color: var(--cyan);
         }
 
         .about-card h3 {
-            font-size: 24px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
             margin-bottom: 10px;
         }
 
         .about-card p {
+            max-width: 570px;
+            margin: 0 auto 28px;
+
             color: var(--muted);
-            margin-bottom: 25px;
+            font-size: 14px;
         }
 
-        /* CTA */
+        .about-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        /* CALL TO ACTION */
 
         .cta {
             text-align: center;
+
             background:
-                radial-gradient(ellipse at center,
-                rgba(37,99,235,.17), transparent 70%);
+                radial-gradient(
+                    ellipse at center,
+                    rgba(37, 99, 235, 0.14),
+                    transparent 70%
+                );
         }
 
         .cta h2 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 35px;
+            font-size: 37px;
             margin-bottom: 15px;
         }
 
         .cta p {
             color: var(--muted);
-            margin-bottom: 28px;
+            font-size: 14px;
+            margin-bottom: 30px;
         }
 
         /* FOOTER */
 
         footer {
-            padding: 30px 0;
-            border-top: 1px solid var(--border);
+            padding: 35px 0;
+
             text-align: center;
+
+            border-top: 1px solid var(--border);
+
             color: var(--muted);
-            font-size: 13px;
+            font-size: 12px;
         }
 
         footer span {
-            color: var(--blue);
+            color: var(--cyan);
         }
 
-        /* MOBILE */
+        footer p + p {
+            margin-top: 7px;
+        }
 
-        @media(max-width: 768px) {
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
 
             .menu-btn {
                 display: block;
@@ -412,15 +541,19 @@
 
             .nav-links {
                 display: none;
+
                 position: absolute;
-                top: 75px;
+                top: 76px;
                 left: 0;
+
                 width: 100%;
-                padding: 25px;
+                padding: 28px;
+
                 background: var(--surface);
                 border-bottom: 1px solid var(--border);
+
                 flex-direction: column;
-                gap: 20px;
+                gap: 22px;
             }
 
             .nav-links.active {
@@ -436,355 +569,518 @@
                 min-height: 570px;
             }
 
+            .hero h1 {
+                font-size: 43px;
+            }
+
             .section-title h2 {
-                font-size: 28px;
+                font-size: 29px;
             }
 
             .about-card {
-                padding: 25px;
+                padding: 28px 20px;
             }
 
             .cta h2 {
-                font-size: 28px;
+                font-size: 29px;
+            }
+
+            pre {
+                font-size: 11px;
+                padding: 20px;
             }
         }
+
+        @media (max-width: 400px) {
+
+            .hero-buttons,
+            .about-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
     </style>
+
 </head>
 
 <body>
 
-<header>
-    <div class="container">
-        <nav>
-            <a href="#" class="logo">
-                KHALIL<span>.</span>
-            </a>
+    <!-- NAVIGATION -->
 
-            <button class="menu-btn" id="menuBtn"
-                aria-label="Toggle navigation"
-                aria-expanded="false">☰</button>
-
-            <div class="nav-links" id="navLinks">
-                <a href="#home">Home</a>
-                <a href="#features">Features</a>
-                <a href="#technology">Technology</a>
-                <a href="#installation">Installation</a>
-                <a href="#about">Developer</a>
-                <a href="https://github.com/khaliletanamoh/Khalil-Media-Downloader"
-                   target="_blank">GitHub ↗</a>
-            </div>
-        </nav>
-    </div>
-</header>
-
-<main>
-
-    <!-- HERO -->
-
-    <section class="hero" id="home">
+    <header>
         <div class="container">
 
-            <div class="badge">
-                🚀 OPEN SOURCE PROJECT · VERSION 1.0
-            </div>
+            <nav>
 
-            <h1>
-                KHALIL MEDIA<br>
-                <span>DOWNLOADER</span>
-            </h1>
-
-            <p>
-                A C++17-based media downloader application
-                powered by yt-dlp. Download supported videos
-                and extract audio through a simple command-line
-                interface.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a class="btn btn-primary"
-                   href="https://github.com/khaliletanamoh/Khalil-Media-Downloader/archive/refs/heads/main.zip">
-                    ↓ Download Source Code
+                <a href="#home" class="logo">
+                    KHALIL<span>.</span>
                 </a>
 
-                <a class="btn btn-outline"
-                   href="https://github.com/khaliletanamoh/Khalil-Media-Downloader"
-                   target="_blank">
-                    View on GitHub ↗
-                </a>
+                <button
+                    class="menu-btn"
+                    id="menuBtn"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                    ☰
+                </button>
 
-            </div>
+                <div class="nav-links" id="navLinks">
 
-            <div class="hero-note">
-                Built with C++17 · Python · yt-dlp · FFmpeg
-            </div>
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#technology">Technology</a>
+                    <a href="#installation">Installation</a>
+                    <a href="#about">Developer</a>
+
+                    <a
+                        href="https://github.com/khaliletanamoh/Khalil-Media-Downloader"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        GitHub
+                    </a>
+
+                </div>
+
+            </nav>
 
         </div>
-    </section>
+    </header>
 
-    <!-- STATS -->
 
-    <section>
-        <div class="container">
+    <main>
 
-            <div class="stats">
+        <!-- HERO -->
 
-                <div class="stat-card">
-                    <h3>C++17</h3>
-                    <p>Core programming language</p>
+        <section class="hero" id="home">
+
+            <div class="container hero-content">
+
+                <div class="badge">
+                    OPEN SOURCE SOFTWARE · VERSION 1.0
                 </div>
 
-                <div class="stat-card">
-                    <h3>Open Source</h3>
-                    <p>Public GitHub repository</p>
+                <h1>
+                    KHALIL MEDIA<br>
+                    <span>DOWNLOADER</span>
+                </h1>
+
+                <p>
+                    A C++17-based media downloader application
+                    powered by yt-dlp. Download supported videos
+                    and extract audio through a simple and
+                    efficient command-line interface.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a
+                        class="btn btn-primary"
+                        href="https://github.com/khaliletanamoh/Khalil-Media-Downloader/archive/refs/heads/main.zip">
+
+                        Download Source Code
+
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="https://github.com/khaliletanamoh/Khalil-Media-Downloader"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Explore GitHub Repository
+
+                    </a>
+
                 </div>
 
-                <div class="stat-card">
-                    <h3>V1.0</h3>
-                    <p>Initial release</p>
+                <div class="hero-note">
+                    C++17 / Python / yt-dlp / FFmpeg
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section id="statistics">
+
+            <div class="container">
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>C++17</h3>
+                        <p>Core Programming Language</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Open Source</h3>
+                        <p>Public GitHub Repository</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Version 1.0</h3>
+                        <p>Initial Project Release</p>
+                    </div>
+
                 </div>
 
             </div>
 
-        </div>
-    </section>
+        </section>
 
-    <!-- FEATURES -->
 
-    <section class="features" id="features">
-        <div class="container">
+        <!-- FEATURES -->
 
-            <div class="section-title">
-                <h2>Application <span>Features</span></h2>
-                <p>Simple tools for supported media downloading.</p>
+        <section class="features" id="features">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>
+                        Application <span>Features</span>
+                    </h2>
+
+                    <p>
+                        A simple and practical media downloading solution.
+                    </p>
+
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <span class="feature-number">01 / VIDEO</span>
+                        <h3>Video Downloading</h3>
+                        <p>
+                            Download supported videos using
+                            the yt-dlp extraction engine.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-number">02 / AUDIO</span>
+                        <h3>Audio Extraction</h3>
+                        <p>
+                            Extract audio and convert it into
+                            MP3 format using FFmpeg.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-number">03 / URL</span>
+                        <h3>URL Validation</h3>
+                        <p>
+                            Validate HTTP and HTTPS addresses
+                            before starting downloads.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-number">04 / PROGRESS</span>
+                        <h3>Download Progress</h3>
+                        <p>
+                            Monitor downloading activities
+                            directly through the terminal.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-number">05 / STORAGE</span>
+                        <h3>File Organization</h3>
+                        <p>
+                            Automatically organize downloaded
+                            files inside a dedicated directory.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-number">06 / PERFORMANCE</span>
+                        <h3>Lightweight Application</h3>
+                        <p>
+                            A lightweight C++ command-line
+                            application for Termux and Linux.
+                        </p>
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="feature-grid">
+        </section>
 
-                <div class="feature-card">
-                    <div class="feature-icon">🎬</div>
-                    <h3>Video Downloading</h3>
+
+        <!-- TECHNOLOGIES -->
+
+        <section id="technology">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>
+                        Technologies <span>Used</span>
+                    </h2>
+
                     <p>
-                        Download supported videos using
-                        the yt-dlp engine.
+                        Technologies and tools behind the application.
                     </p>
+
                 </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon">🎵</div>
-                    <h3>Audio Extraction</h3>
-                    <p>
-                        Extract audio and convert it
-                        into MP3 using FFmpeg.
-                    </p>
-                </div>
+                <div class="tech-list">
 
-                <div class="feature-card">
-                    <div class="feature-icon">🔗</div>
-                    <h3>URL Validation</h3>
-                    <p>
-                        Check HTTP and HTTPS URLs
-                        before starting downloads.
-                    </p>
-                </div>
+                    <div class="tech-item">C++17</div>
+                    <div class="tech-item">Python</div>
+                    <div class="tech-item">yt-dlp</div>
+                    <div class="tech-item">FFmpeg</div>
+                    <div class="tech-item">Termux</div>
+                    <div class="tech-item">GitHub</div>
 
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Download Progress</h3>
-                    <p>
-                        View download progress
-                        through the terminal.
-                    </p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">📂</div>
-                    <h3>File Organization</h3>
-                    <p>
-                        Automatically save downloaded
-                        media inside a downloads folder.
-                    </p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Lightweight Application</h3>
-                    <p>
-                        A simple C++ command-line
-                        application for Termux and Linux.
-                    </p>
                 </div>
 
             </div>
-        </div>
-    </section>
 
-    <!-- TECHNOLOGY -->
+        </section>
 
-    <section id="technology">
-        <div class="container">
 
-            <div class="section-title">
-                <h2>Technologies <span>Used</span></h2>
-                <p>The tools powering this project.</p>
-            </div>
+        <!-- INSTALLATION -->
 
-            <div class="tech-list">
-                <div class="tech-item"><span>⚙</span> C++17</div>
-                <div class="tech-item"><span>🐍</span> Python</div>
-                <div class="tech-item"><span>▶</span> yt-dlp</div>
-                <div class="tech-item"><span>🎬</span> FFmpeg</div>
-                <div class="tech-item"><span>⌨</span> Termux</div>
-                <div class="tech-item"><span>◆</span> GitHub</div>
-            </div>
+        <section class="install" id="installation">
 
-        </div>
-    </section>
+            <div class="container">
 
-    <!-- INSTALLATION -->
+                <div class="section-title">
 
-    <section class="install" id="installation">
-        <div class="container">
+                    <h2>
+                        Installation <span>Guide</span>
+                    </h2>
 
-            <div class="section-title">
-                <h2>Installation <span>Guide</span></h2>
-                <p>Get started using Termux on Android.</p>
-            </div>
+                    <p>
+                        Install and run the application on Android using Termux.
+                    </p>
 
-            <div class="install-box">
-
-                <div class="terminal-header">
-                    ● ● ● &nbsp; Termux Installation
                 </div>
+
+                <div class="install-box">
+
+                    <div class="terminal-header">
+                        TERMUX / INSTALLATION
+                    </div>
 
 <pre>
 # Update packages
 pkg update && pkg upgrade -y
 
 # Install dependencies
-pkg install clang python ffmpeg -y
+pkg install clang python ffmpeg git deno -y
 
 # Install yt-dlp
 python -m pip install -U yt-dlp
 
-# Install Deno (optional for YouTube JS support)
-pkg install deno -y
-
-# Clone the project
+# Clone repository
 git clone https://github.com/khaliletanamoh/Khalil-Media-Downloader.git
 
 # Enter project directory
 cd Khalil-Media-Downloader
 
-# Compile
-clang++ -std=c++17 -Wall -Wextra main.cpp -o khalil-downloader
+# Compile application
+clang++ -std=c++17 -Wall -Wextra src/main.cpp -o khalil-downloader
 
-# Run
+# Run application
 ./khalil-downloader
 </pre>
 
+                </div>
+
             </div>
 
-        </div>
-    </section>
+        </section>
 
-    <!-- ABOUT -->
 
-    <section id="about">
-        <div class="container">
+        <!-- DEVELOPER PROFILE -->
 
-            <div class="section-title">
-                <h2>About the <span>Developer</span></h2>
-                <p>Meet the creator behind this project.</p>
+        <section id="about">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>
+                        About the <span>Developer</span>
+                    </h2>
+
+                    <p>
+                        The developer behind Khalil Media Downloader.
+                    </p>
+
+                </div>
+
+                <div class="about-card">
+
+                    <img
+                        src="public/image/khalil.jpeg"
+                        alt="Khalil Etana"
+                        class="avatar"
+                        width="125"
+                        height="125"
+                        loading="lazy"
+                    >
+
+                    <h3>Khalil Etana</h3>
+
+                    <p>
+                        Full-Stack Web Developer and Industrial
+                        Engineering enthusiast passionate about
+                        software development, engineering,
+                        problem-solving, technology and innovation.
+                    </p>
+
+                    <div class="about-buttons">
+
+                        <a
+                            class="btn btn-primary"
+                            href="https://khaliletanamoh.com"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Personal Portfolio
+
+                        </a>
+
+                        <a
+                            class="btn btn-outline"
+                            href="https://github.com/khaliletanamoh"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            GitHub Profile
+
+                        </a>
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="about-card">
+        </section>
 
-                <div class="avatar">KE</div>
 
-                <h3>Khalil Etana</h3>
+        <!-- CALL TO ACTION -->
+
+        <section class="cta">
+
+            <div class="container">
+
+                <h2>
+                    Explore the Source Code
+                </h2>
 
                 <p>
-                    Full-Stack Web Developer and Industrial
-                    Engineering enthusiast passionate about
-                    software development, technology,
-                    engineering and innovation.
+                    Discover the project, explore the implementation
+                    and contribute to its development.
                 </p>
 
-                <a class="btn btn-primary"
-                   href="https://khaliletanamoh.com"
-                   target="_blank">
-                    Visit My Portfolio ↗
-                </a>
+                <a
+                    class="btn btn-primary"
+                    href="https://github.com/khaliletanamoh/Khalil-Media-Downloader"
+                    target="_blank"
+                    rel="noopener noreferrer">
 
-                <a class="btn btn-outline"
-                   href="https://github.com/khaliletanamoh"
-                   target="_blank">
-                    GitHub Profile
+                    View GitHub Repository
+
                 </a>
 
             </div>
 
-        </div>
-    </section>
+        </section>
 
-    <!-- CTA -->
+    </main>
 
-    <section class="cta">
+
+    <!-- FOOTER -->
+
+    <footer>
+
         <div class="container">
 
-            <h2>Explore the Source Code</h2>
-
             <p>
-                Interested in the project?
-                Explore the code, learn and contribute.
+                © <span id="year"></span>
+                <span>Khalil Etana</span>.
+                All rights reserved.
             </p>
 
-            <a class="btn btn-primary"
-               href="https://github.com/khaliletanamoh/Khalil-Media-Downloader"
-               target="_blank">
-                Explore GitHub Repository ↗
-            </a>
+            <p>
+                Khalil Media Downloader
+            </p>
+
+            <p>
+                Learn. Build. Innovate. Share.
+            </p>
 
         </div>
-    </section>
 
-</main>
+    </footer>
 
-<footer>
-    <div class="container">
-        <p>
-            © <span id="year"></span>
-            <span>Khalil Etana</span>.
-            Khalil Media Downloader.
-        </p>
 
-        <p>Learn. Build. Innovate. Share.</p>
-    </div>
-</footer>
+    <!-- JAVASCRIPT -->
 
-<script>
-    const menuBtn = document.getElementById("menuBtn");
-    const navLinks = document.getElementById("navLinks");
+    <script>
 
-    menuBtn.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("active");
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
 
-        menuBtn.textContent = isOpen ? "✕" : "☰";
-        menuBtn.setAttribute("aria-expanded", isOpen);
-    });
+        // Mobile Navigation
 
-    document.querySelectorAll(".nav-links a").forEach(link => {
-        link.addEventListener("click", () => {
-            navLinks.classList.remove("active");
-            menuBtn.textContent = "☰";
-            menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuBtn.textContent = isOpen ? "×" : "☰";
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
         });
-    });
 
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-</script>
+
+        // Close navigation after clicking a link
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+
+                menuBtn.textContent = "☰";
+
+                menuBtn.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        });
+
+
+        // Automatic copyright year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
 
 </body>
-                      </html>
+</html>
